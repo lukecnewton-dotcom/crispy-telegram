@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    {
+      "path": "/api/cron/ingest",
+      "schedule": "55 14 * * *"
+    },
+    {
+      "path": "/api/cron/digest",
+      "schedule": "5 15 * * *"
+    }
+  ],
+  "functions": {
+    "app/api/cron/ingest/route.ts": { "maxDuration": 60 },
+    "app/api/cron/digest/route.ts": { "maxDuration": 60 }
+  }
+}
